@@ -1,18 +1,16 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    alias(libs.plugins.ksp) apply false
-    alias(libs.plugins.hilt.android) apply false
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt.android)
+    alias(libs.plugins.kotlin.serialization)
     id("com.google.gms.google-services")
 }
 
 android {
     namespace = "com.example.finalap2"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk=37
+
 
     defaultConfig {
         applicationId = "com.example.finalap2"
@@ -58,14 +56,19 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.firebase.firestore)
+//    implementation(libs.firebase.firestore.ktx)
+
     implementation(libs.lifecycle.viewmodel.ktx)
+    implementation(libs.navigation3.ui)
+    implementation(libs.runtime)
     implementation(libs.transport.runtime)
     implementation(libs.ui.tooling.preview)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.ui.tooling)
 
     implementation(libs.hilt.android)
-//    ksp(libs.hilt.android.compiler)
+     ksp(libs.hilt.android.compiler)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
@@ -113,7 +116,6 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.kotlinx.serialization.json)
 
-    implementation(platform("com.google.firebase:firebase-bom:32.7.0")) // Usa la última versión
     implementation("com.google.firebase:firebase-auth")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.7.3")
 // credential manager
@@ -122,5 +124,7 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.0")
 
     implementation(platform("com.google.firebase:firebase-bom:34.16.0"))
+
+
 }
 
