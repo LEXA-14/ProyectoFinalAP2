@@ -23,9 +23,9 @@ class AuthRepositoryImpl @Inject constructor(
     private val db: FirebaseFirestore
 ) : AuthRepository {
 
-    override suspend fun signInWithGoogle(context: Context): Result<FirebaseUser> {
+    override suspend fun signInWithGoogle(context: Context): Result<Usuario> {
         return try {
-            // 1. Configurar opción de Google ID (Pega aquí tu Web Client ID)
+
             val googleIdOption = GetGoogleIdOption.Builder()
                 .setFilterByAuthorizedAccounts(false)
                 .setServerClientId(context.getString(R.string.web_client_id))
@@ -36,34 +36,100 @@ class AuthRepositoryImpl @Inject constructor(
                 .addCredentialOption(googleIdOption)
                 .build()
 
-
             val result = credentialManager.getCredential(context, request)
             val credential = result.credential
 
+            if (
+                credential is CustomCredential &&
+                credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+            ) {
 
-            if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
-                val googleIdTokenCredential = GoogleIdTokenCredential.createFrom(credential.data)
-                val firebaseAuthCredential = GoogleAuthProvider.getCredential(googleIdTokenCredential.idToken, null)
+                val googleCredential =
+                    GoogleIdTokenCredential.createFrom(credential.data)
 
-                val authResult = auth.signInWithCredential(firebaseAuthCredential).await()
-                Result.success(authResult.user!!)
+                val firebaseCredential =
+                    GoogleAuthProvider.getCredential(
+                        googleCredential.idToken,
+                        null
+                    )
+
+                val authResult =
+                    auth.signInWithCredential(firebaseCredential).await()
+
+                val firebaseUser = authResult.user
+                    ?: return Result.failure(Exception("Usuario no encontrado"))
+
+                var usuario = db.collection("usuarios")
+                    .document(firebaseUser.uid)
+                    .get()
+                    .await()
+                    .toObject(Usuario::class.java)
+
+
+                // Primera vez con Google
+                if (usuario == null) {
+
+                    usuario = Usuario(
+                        idUsuario = firebaseUser.uid,
+                        rol = "cliente",
+                        nombre = firebaseUser.displayName ?: "",
+                        email = firebaseUser.email ?: "",
+                        telefono = "",
+                        fotoPerfil = firebaseUser.photoUrl?.toString(),
+                        fechaRegistro = Timestamp.now(),
+                        calificacionPromedio = 0,
+                        totalCalificacion = 0,
+                        categorias = null,
+                        credencialUrl = null,
+                        verificadp = null,
+                        radioServicio = null,
+                        disponible = null
+                    )
+
+                    db.collection("usuarios")
+                        .document(firebaseUser.uid)
+                        .set(usuario)
+                        .await()
+                }
+
+                Result.success(usuario)
+
             } else {
                 Result.failure(Exception("Credencial cancelada o no válida"))
             }
+
         } catch (e: Exception) {
             Result.failure(e)
         }
     }
-        override suspend fun login(email: String, password: String): Result<FirebaseUser> {
-            return try {
-                val result = auth.signInWithEmailAndPassword(email, password).await()
-                Result.success(result.user!!)
-            } catch (e: Exception) {
-                Result.failure(e)
-            }
-        }
+    override suspend fun login(
+        email: String,
+        password: String
+    ): Result<Usuario> {
+        return try {
 
-        override suspend fun register(nombre: String, email: String, password: String): Result<FirebaseUser> {
+            val result = auth
+                .signInWithEmailAndPassword(email, password)
+                .await()
+
+            val firebaseUser = result.user
+                ?: return Result.failure(Exception("Usuario no encontrado"))
+
+            val usuario = db.collection("usuarios")
+                .document(firebaseUser.uid)
+                .get()
+                .await()
+                .toObject(Usuario::class.java)
+                ?: return Result.failure(Exception("Perfil no encontrado"))
+
+            Result.success(usuario)
+
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+        override suspend fun register(nombre: String, email: String, password: String): Result<Usuario> {
             return try {
                 val result = auth.createUserWithEmailAndPassword(email, password).await()
                 val user = result.user!!
@@ -87,7 +153,7 @@ class AuthRepositoryImpl @Inject constructor(
                 )
                 db.collection("usuarios").document(user.uid).set(usuario).await()
 
-                Result.success(user)
+                Result.success(usuario)
             } catch (e: Exception) {
                 Result.failure(e)
             }
@@ -96,7 +162,15 @@ class AuthRepositoryImpl @Inject constructor(
         auth.signOut()
     }
 
-    override fun getCurrentUser(): FirebaseUser? = auth.currentUser
+    override suspend fun getCurrentUser(): Usuario?{
+        val firebaseUser = auth.currentUser ?: return null
+
+        return db.collection("usuarios")
+            .document(firebaseUser.uid)
+            .get()
+            .await()
+            .toObject(Usuario::class.java)
+    }
 
 
 }

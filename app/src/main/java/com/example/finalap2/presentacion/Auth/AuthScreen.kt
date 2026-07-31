@@ -9,12 +9,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
@@ -47,74 +45,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 
-//@Composable
-//fun AuthScreen(
-//    onLoginExitoso: () -> Unit,
-//    viewModel: AuthViewModel = hiltViewModel()
-//) {
-//    val state by viewModel.state.collectAsState()
-//    val context = LocalContext.current
-//
-//    LaunchedEffect(state.user) {
-//        if (state.user != null) onLoginExitoso()
-//    }
-//
-//    Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-//        Box(
-//            modifier = Modifier
-//                .fillMaxSize()
-//                .padding(24.dp),
-//            contentAlignment = Alignment.Center
-//        ) {
-//            if (state.isLoading) {
-//                CircularProgressIndicator()
-//            } else {
-//                Column(
-//                    horizontalAlignment = Alignment.CenterHorizontally,
-//                    modifier = Modifier.fillMaxWidth()
-//                ) {
-//                    Icon(
-//                        imageVector = Icons.Filled.Build,
-//                        contentDescription = null,
-//                        modifier = Modifier.size(48.dp),
-//                        tint = MaterialTheme.colorScheme.primary
-//                    )
-//                    Spacer(modifier = Modifier.height(8.dp))
-//                    Text(
-//                        text = "Bienvenido",
-//                        style = MaterialTheme.typography.headlineMedium,
-//                        fontWeight = FontWeight.Bold
-//                    )
-//                    Text(
-//                        text = "Inicia sesión para solicitar un servicio",
-//                        style = MaterialTheme.typography.bodyMedium,
-//                        color = MaterialTheme.colorScheme.onSurfaceVariant
-//                    )
-//
-//                    Spacer(modifier = Modifier.height(40.dp))
-//
-//                    Button(
-//                        onClick = { viewModel.processIntent(AuthEvent.SignInWithGoogle(context)) },
-//                        modifier = Modifier
-//                            .fillMaxWidth()
-//                            .height(48.dp)
-//                    ) {
-//                        Text("Continuar con Google")
-//                    }
-//
-//                    state.errorMessage?.let { mensaje ->
-//                        Spacer(modifier = Modifier.height(12.dp))
-//                        Text(
-//                            text = mensaje,
-//                            color = MaterialTheme.colorScheme.error,
-//                            style = MaterialTheme.typography.bodySmall
-//                        )
-//                    }
-//                }
-//            }
-//        }
-//    }
-//}
 
 @Composable
 fun AuthScreen(

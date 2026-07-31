@@ -1,9 +1,14 @@
 package com.example.finalap2.presentacion.Auth
 
+
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.finalap2.domain.repository.AuthRepository
+import com.example.finalap2.domain.LoginUseCase.GetCurrentUserUseCase
+import com.example.finalap2.domain.LoginUseCase.GoogleSignInUseCase
+import com.example.finalap2.domain.LoginUseCase.LoginUseCase
+import com.example.finalap2.domain.LoginUseCase.RegisterUseCase
+import com.example.finalap2.domain.LoginUseCase.SignOutUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,20 +19,28 @@ import javax.inject.Inject
 
 @HiltViewModel
 
-
 class AuthViewModel @Inject constructor(
-    private val authRepository: AuthRepository
+    private val loginUseCase: LoginUseCase,
+    private val registerUseCase: RegisterUseCase,
+    private val googleSignInUseCase: GoogleSignInUseCase,
+    private val signOutUseCase: SignOutUseCase,
+    private val getCurrentUserUseCase: GetCurrentUserUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AuthState())
     val state: StateFlow<AuthState> = _state.asStateFlow()
 
-    init { checkSession() }
+    init {
+        checkSession()
+    }
 
-    @OptIn(ExperimentalStdlibApi::class)
     private fun checkSession() {
-        authRepository.getCurrentUser()?.let { user ->
-            _state.update { it.copy(user = user) }
+        viewModelScope.launch {
+
+        val user=getCurrentUserUseCase()
+            _state.update {
+                it.copy(user = user)
+            }
         }
     }
 
@@ -38,43 +51,117 @@ class AuthViewModel @Inject constructor(
         }
     }
 
-    private fun signInWithGoogle(context: Context) {
-        viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, errorMessage = null) }
-            val result = authRepository.signInWithGoogle(context)
-
-            result.fold(
-                onSuccess = { user -> _state.update { it.copy(isLoading = false, user = user) } },
-                onFailure = { e -> _state.update { it.copy(isLoading = false, errorMessage = e.message) } }
-            )
-        }
-    }
-
     fun login(email: String, password: String) {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, errorMessage = null) }
-            val result = authRepository.login(email, password)
+            _state.update {
+                it.copy(
+                    isLoading = true,
+                    errorMessage = null
+                )
+            }
+
+            val result = loginUseCase(email, password)
+
             result.fold(
-                onSuccess = { user -> _state.update { it.copy(isLoading = false, user = user) } },
-                onFailure = { e -> _state.update { it.copy(isLoading = false, errorMessage = e.message) } }
+                onSuccess = { user ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            user = user
+                        )
+                    }
+                },
+                onFailure = { e ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = e.message
+                        )
+                    }
+                }
             )
         }
     }
-    fun register(nombre: String, email: String, password: String) {
+
+    fun register(
+        nombre: String,
+        email: String,
+        password: String
+    ) {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, errorMessage = null) }
-            val result = authRepository.register(nombre, email, password)
+            _state.update {
+                it.copy(
+                    isLoading = true,
+                    errorMessage = null
+                )
+            }
+
+            val result = registerUseCase(
+                nombre,
+                email,
+                password
+            )
+
             result.fold(
-                onSuccess = { user -> _state.update { it.copy(isLoading = false, user = user) } },
-                onFailure = { e -> _state.update { it.copy(isLoading = false, errorMessage = e.message) } }
+                onSuccess = { user ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            user = user
+                        )
+                    }
+                },
+                onFailure = { e ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = e.message
+                        )
+                    }
+                }
+            )
+        }
+    }
+
+    private fun signInWithGoogle(context: Context) {
+        viewModelScope.launch {
+            _state.update {
+                it.copy(
+                    isLoading = true,
+                    errorMessage = null
+                )
+            }
+
+            val result = googleSignInUseCase(context)
+
+            result.fold(
+                onSuccess = { user ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            user = user
+                        )
+                    }
+                },
+                onFailure = { e ->
+                    _state.update {
+                        it.copy(
+                            isLoading = false,
+                            errorMessage = e.message
+                        )
+                    }
+                }
             )
         }
     }
 
     private fun signOut() {
         viewModelScope.launch {
-            authRepository.signOut()
-            _state.update { it.copy(user = null) }
+            signOutUseCase()
+
+            _state.update {
+                it.copy(user = null)
+            }
         }
     }
 }
