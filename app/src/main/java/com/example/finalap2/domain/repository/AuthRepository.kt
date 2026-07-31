@@ -7,4 +7,6 @@ interface AuthRepository {
     suspend fun signInWithGoogle(context: Context): Result<FirebaseUser>
     suspend fun signOut()
     fun getCurrentUser(): FirebaseUser?
+    suspend fun login(email: String, password: String): Result<FirebaseUser>
+    suspend fun register(nombre: String, email: String, password: String): Result<FirebaseUser>
 }

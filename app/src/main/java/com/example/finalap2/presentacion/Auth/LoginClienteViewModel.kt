@@ -33,16 +33,37 @@ class AuthViewModel @Inject constructor(
 
     fun processIntent(intent: AuthEvent) {
         when (intent) {
-            is AuthEvent.SignInWithGoogle -> signIn(intent.context)
+            is AuthEvent.SignInWithGoogle -> signInWithGoogle(intent.context)
             is AuthEvent.SignOut -> signOut()
         }
     }
 
-    private fun signIn(context: Context) {
+    private fun signInWithGoogle(context: Context) {
         viewModelScope.launch {
             _state.update { it.copy(isLoading = true, errorMessage = null) }
             val result = authRepository.signInWithGoogle(context)
 
+            result.fold(
+                onSuccess = { user -> _state.update { it.copy(isLoading = false, user = user) } },
+                onFailure = { e -> _state.update { it.copy(isLoading = false, errorMessage = e.message) } }
+            )
+        }
+    }
+
+    fun login(email: String, password: String) {
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true, errorMessage = null) }
+            val result = authRepository.login(email, password)
+            result.fold(
+                onSuccess = { user -> _state.update { it.copy(isLoading = false, user = user) } },
+                onFailure = { e -> _state.update { it.copy(isLoading = false, errorMessage = e.message) } }
+            )
+        }
+    }
+    fun register(nombre: String, email: String, password: String) {
+        viewModelScope.launch {
+            _state.update { it.copy(isLoading = true, errorMessage = null) }
+            val result = authRepository.register(nombre, email, password)
             result.fold(
                 onSuccess = { user -> _state.update { it.copy(isLoading = false, user = user) } },
                 onFailure = { e -> _state.update { it.copy(isLoading = false, errorMessage = e.message) } }

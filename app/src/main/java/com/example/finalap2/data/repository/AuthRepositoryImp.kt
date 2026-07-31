@@ -5,18 +5,22 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import com.example.finalap2.R
+import com.example.finalap2.data.local.Entity.Usuario
 import com.example.finalap2.domain.repository.AuthRepository
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
     private val auth: FirebaseAuth,
-    private val credentialManager: CredentialManager
+    private val credentialManager: CredentialManager,
+    private val db: FirebaseFirestore
 ) : AuthRepository {
 
     override suspend fun signInWithGoogle(context: Context): Result<FirebaseUser> {
@@ -50,12 +54,51 @@ class AuthRepositoryImpl @Inject constructor(
             Result.failure(e)
         }
     }
+        override suspend fun login(email: String, password: String): Result<FirebaseUser> {
+            return try {
+                val result = auth.signInWithEmailAndPassword(email, password).await()
+                Result.success(result.user!!)
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
 
+        override suspend fun register(nombre: String, email: String, password: String): Result<FirebaseUser> {
+            return try {
+                val result = auth.createUserWithEmailAndPassword(email, password).await()
+                val user = result.user!!
+
+                val usuario = Usuario(
+                    idUsuario = user.uid,
+                    rol = "cliente",
+                    nombre = nombre,
+                    email = email,
+                    telefono = "",
+                    fotoPerfil = null,
+                    fechaRegistro = Timestamp.now(),
+                    calificacionPromedio = 0,
+                    totalCalificacion = 0,
+                    categorias = null,
+                    credencialUrl = null,
+                    verificadp = null,
+                    radioServicio = null,
+                    disponible = null,
+
+                )
+                db.collection("usuarios").document(user.uid).set(usuario).await()
+
+                Result.success(user)
+            } catch (e: Exception) {
+                Result.failure(e)
+            }
+        }
     override suspend fun signOut() {
         auth.signOut()
     }
 
     override fun getCurrentUser(): FirebaseUser? = auth.currentUser
+
+
 }
 
 

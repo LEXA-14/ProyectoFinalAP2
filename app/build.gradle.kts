@@ -56,6 +56,8 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.firebase.firestore)
+//    implementation(libs.firebase.firestore.ktx)
 
     implementation(libs.lifecycle.viewmodel.ktx)
     implementation(libs.navigation3.ui)
@@ -122,6 +124,7 @@ dependencies {
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.0")
 
     implementation(platform("com.google.firebase:firebase-bom:34.16.0"))
+
 
 }
 

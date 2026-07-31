@@ -7,6 +7,7 @@ import com.example.finalap2.domain.repository.AuthRepository
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestore
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -24,6 +25,10 @@ object AuthModule {
 
     @Provides
     @Singleton
+    fun provideFirestore(): FirebaseFirestore =
+        FirebaseFirestore.getInstance()
+    @Provides
+    @Singleton
     fun provideCredentialManager(@ApplicationContext context: Context): CredentialManager =
         CredentialManager.create(context)
 
@@ -31,6 +36,10 @@ object AuthModule {
     @Singleton
     fun provideAuthRepository(
         auth: FirebaseAuth,
-        credentialManager: CredentialManager
-    ): AuthRepository = AuthRepositoryImpl(auth, credentialManager)
+        credentialManager: CredentialManager,
+        db: FirebaseFirestore
+    ): AuthRepository = AuthRepositoryImpl(
+        auth, credentialManager,db
+    )
+
 }
