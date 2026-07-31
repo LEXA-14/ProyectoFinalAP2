@@ -1,0 +1,35 @@
+package com.example.finalap2.domain.model
+
+
+enum class Categoria(val label: String) {
+    ELECTRICIDAD("Electricidad"),
+    PLOMERIA("Plomería"),
+    AIRE_ACONDICIONADO("Aire acondicionado"),
+    REFRIGERACION("Refrigeración"),
+    ELECTRODOMESTICOS("Electrodomésticos"),
+    COMPUTADORAS("Computadoras y laptops"),
+    IMPRESORAS("Impresoras"),
+    REDES_INTERNET("Redes e Internet"),
+    CAMARAS_SEGURIDAD("Cámaras de seguridad (CCTV)"),
+    PORTONES_ELECTRICOS("Portones eléctricos"),
+    CERRAJERIA("Cerrajería"),
+    PINTURA("Pintura"),
+    CARPINTERIA("Carpintería"),
+    ALBANILERIA("Albañilería"),
+    SOLDADURA("Soldadura"),
+    EBANISTERIA("Ebanistería"),
+    JARDINERIA("Jardinería"),
+    LIMPIEZA_HOGAR("Limpieza del hogar"),
+    LIMPIEZA_OFICINAS("Limpieza de oficinas"),
+    INSTALACION_MUEBLES("Instalación de muebles"),
+    INSTALACION_TV("Instalación de televisores"),
+    PANELES_SOLARES("Paneles solares"),
+    SISTEMAS_ELECTRICOS_INDUSTRIALES("Sistemas eléctricos industriales"),
+    MANTENIMIENTO_PREVENTIVO("Mantenimiento preventivo"),
+    MANTENIMIENTO_OFICINAS("Mantenimiento de oficinas"),
+    DOMOTICA("Domótica (casas inteligentes)"),
+    REPARACION_CELULARES("Reparación de celulares"),
+    REPARACION_CONSOLAS("Reparación de consolas de videojuegos"),
+    AUTOMATIZACION_INDUSTRIAL("Automatización industrial"),
+    OTROS("Otros")
+}
