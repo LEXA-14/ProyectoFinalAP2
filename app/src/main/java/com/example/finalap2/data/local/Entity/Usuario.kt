@@ -17,7 +17,7 @@ data class Usuario (
     val totalCalificacion: Number=0,
 
     ///Solo para tecnico
-    val categorias: Array<String>?=null,
+    val categorias: List<String>?=null,
     val credencialUrl: String?=null,
     val verificadp: Boolean?=null,
     val radioServicio: Number?=null,
