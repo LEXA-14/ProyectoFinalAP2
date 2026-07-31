@@ -5,21 +5,21 @@ import com.google.firebase.Timestamp
 
 data class Usuario (
 
-    val idUsuario: String,
-    val rol: String,
-    val nombre:String,
-    val email: String,
-    val telefono: String,
-    val fotoPerfil: String?,
-    val fechaRegistro: Timestamp,
+    val idUsuario: String="",
+    val rol: String="",
+    val nombre:String="",
+    val email: String="",
+    val telefono: String="",
+    val fotoPerfil: String?=null,
+    val fechaRegistro: Timestamp= Timestamp.now(),
 //    val ubicacion: GeoPoint
-    val calificacionPromedio: Number,
-    val totalCalificacion: Number,
+    val calificacionPromedio: Number=0,
+    val totalCalificacion: Number=0,
 
     ///Solo para tecnico
-    val categorias: Array<String>?,
-    val credencialUrl: String?,
-    val verificadp: Boolean?,
-    val radioServicio: Number?,
-    val disponible: Boolean?
+    val categorias: Array<String>?=null,
+    val credencialUrl: String?=null,
+    val verificadp: Boolean?=null,
+    val radioServicio: Number?=null,
+    val disponible: Boolean?=null
 )
