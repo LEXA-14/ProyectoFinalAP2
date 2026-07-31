@@ -9,6 +9,9 @@ import com.example.finalap2.domain.LoginUseCase.GoogleSignInUseCase
 import com.example.finalap2.domain.LoginUseCase.LoginUseCase
 import com.example.finalap2.domain.LoginUseCase.RegisterUseCase
 import com.example.finalap2.domain.LoginUseCase.SignOutUseCase
+import com.example.finalap2.domain.validacion.validateEmail
+import com.example.finalap2.domain.validacion.validateNombre
+import com.example.finalap2.domain.validacion.validatePassword
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -48,10 +51,22 @@ class AuthViewModel @Inject constructor(
         when (intent) {
             is AuthEvent.SignInWithGoogle -> signInWithGoogle(intent.context)
             is AuthEvent.SignOut -> signOut()
+            is AuthEvent.Login -> TODO()
+            is AuthEvent.Register -> TODO()
         }
     }
 
     fun login(email: String, password: String) {
+
+        val emailValidation = validateEmail(email)
+        val passwordValidation = validatePassword(password)
+
+        if (!emailValidation.isValid || !passwordValidation.isValid) {
+            _state.update {
+                it.copy(emailError = emailValidation.error, passwordError = passwordValidation.error)
+            }
+            return
+        }
         viewModelScope.launch {
             _state.update {
                 it.copy(
@@ -88,6 +103,20 @@ class AuthViewModel @Inject constructor(
         email: String,
         password: String
     ) {
+        val nombreValidation = validateNombre(nombre)
+        val emailValidation = validateEmail(email)
+        val passwordValidation = validatePassword(password)
+
+        if (!nombreValidation.isValid || !emailValidation.isValid || !passwordValidation.isValid) {
+            _state.update {
+                it.copy(
+                    nombreError = nombreValidation.error,
+                    emailError = emailValidation.error,
+                    passwordError = passwordValidation.error
+                )
+            }
+            return
+        }
         viewModelScope.launch {
             _state.update {
                 it.copy(

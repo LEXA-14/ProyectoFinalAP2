@@ -102,6 +102,8 @@ fun AuthScreen(
                             label = { Text("Nombre completo") },
                             leadingIcon = { Icon(Icons.Filled.Person, contentDescription = null) },
                             singleLine = true,
+                            isError = state.nombreError!= null,
+                            supportingText = state.nombreError?.let { {Text(it)} },
                             modifier = Modifier.fillMaxWidth()
                         )
                         Spacer(modifier = Modifier.height(12.dp))
@@ -113,6 +115,8 @@ fun AuthScreen(
                         label = { Text("Correo electrónico") },
                         leadingIcon = { Icon(Icons.Filled.Email, contentDescription = null) },
                         singleLine = true,
+                        isError = state.emailError != null,
+                        supportingText = state.emailError?.let { { Text(it) } },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -135,7 +139,10 @@ fun AuthScreen(
                         singleLine = true,
                         visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        isError = state.passwordError != null,
+                        supportingText = state.passwordError?.let { { Text(it) } },
+
                     )
 
                     Spacer(modifier = Modifier.height(24.dp))
@@ -144,13 +151,12 @@ fun AuthScreen(
                     Button(
                         onClick = {
                             if (modoRegistro) {
-                                viewModel.register(nombre, email, password)
+                                viewModel.processIntent(AuthEvent.Register(nombre, email, password))
                             } else {
-                                viewModel.login(email, password)
+                                viewModel.processIntent(AuthEvent.Login(email, password))
                             }
                         },
-                        enabled = email.isNotBlank() && password.isNotBlank() &&
-                                (!modoRegistro || nombre.isNotBlank()),
+                        enabled = !state.isLoading,
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(50.dp)

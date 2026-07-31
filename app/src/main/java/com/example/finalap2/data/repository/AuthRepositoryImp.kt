@@ -14,6 +14,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 
@@ -158,6 +159,9 @@ class AuthRepositoryImpl @Inject constructor(
                 Result.failure(e)
             }
         }
+
+
+
     override suspend fun signOut() {
         auth.signOut()
     }
