@@ -12,8 +12,6 @@ import com.example.finalap2.domain.validacion.validateCodigoPostal
 import com.example.finalap2.domain.validacion.validateDescripcionSolicitud
 import com.example.finalap2.domain.validacion.validateDireccion
 import com.example.finalap2.domain.validacion.validateFecha
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -211,7 +209,11 @@ class EditSolicitudViewModel @Inject constructor(
                 ciudad = s.ciudad,
                 codigoPostal = s.codigoPostal,
                 unidad = s.unidad,
-                estado = if (s.isNew) EstadoSolicitud.PUBLICADA else s.estado
+                estado = when{
+                    s.estado== EstadoSolicitud.BORRADOR-> EstadoSolicitud.PUBLICADA
+                    s.isNew-> EstadoSolicitud.PUBLICADA
+                    else->s.estado
+                }
             )
 
             crearSolicitudUseCase(solicitud)
@@ -220,7 +222,8 @@ class EditSolicitudViewModel @Inject constructor(
                         it.copy(isSaving = false, saved = true, solicitudId = newId, isNew = false)
                     }
                 }
-                .onFailure { _state.update { it.copy(isSaving = false) } }
+                .onFailure { e ->
+                    _state.update { it.copy(isSaving = false, errorMessage = e.message) } }
         }
     }
 
