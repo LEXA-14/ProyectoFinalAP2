@@ -4,11 +4,11 @@ package com.example.finalap2.presentacion.Auth
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.finalap2.domain.LoginUseCase.GetCurrentUserUseCase
-import com.example.finalap2.domain.LoginUseCase.GoogleSignInUseCase
-import com.example.finalap2.domain.LoginUseCase.LoginUseCase
-import com.example.finalap2.domain.LoginUseCase.RegisterUseCase
-import com.example.finalap2.domain.LoginUseCase.SignOutUseCase
+import com.example.finalap2.domain.UseCases.LoginUseCase.GetCurrentUserUseCase
+import com.example.finalap2.domain.UseCases.LoginUseCase.GoogleSignInUseCase
+import com.example.finalap2.domain.UseCases.LoginUseCase.LoginUseCase
+import com.example.finalap2.domain.UseCases.LoginUseCase.RegisterUseCase
+import com.example.finalap2.domain.UseCases.LoginUseCase.SignOutUseCase
 import com.example.finalap2.domain.validacion.validateEmail
 import com.example.finalap2.domain.validacion.validateNombre
 import com.example.finalap2.domain.validacion.validatePassword
