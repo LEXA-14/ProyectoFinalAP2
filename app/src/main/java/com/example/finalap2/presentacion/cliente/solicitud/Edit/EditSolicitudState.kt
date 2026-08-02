@@ -13,6 +13,7 @@ data class EditSolicitudUiState(
     val isNew: Boolean = true,
     val estado: EstadoSolicitud = EstadoSolicitud.BORRADOR,
     val step: Int = 1,
+    val errorMessage: String? = null,
 
     val categoria: Categoria? = null,
     val showCategoriaPicker: Boolean = false,
