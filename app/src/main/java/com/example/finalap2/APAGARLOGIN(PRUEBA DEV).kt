@@ -1,0 +1,50 @@
+package com.example.finalap2
+
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+
+// dev/DevConfig.kt
+
+/**
+ * ⚠️ SOLO PARA DESARROLLO. Poner en false antes de compilar release.
+ * Idealmente esto se resuelve con build variants más adelante,
+ * pero por ahora es la forma más rápida de saltar el login.
+ */
+object DevConfig {
+    const val SKIP_LOGIN = true
+}
+// dev/DevMenuScreen.kt
+
+
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DevMenuScreen(
+    onIrALista: () -> Unit,
+    onIrACrear: () -> Unit,
+    onIrAPerfil: () -> Unit
+) {
+    Scaffold(topBar = { TopAppBar(title = { Text("🛠 Dev Menu") }) }) { padding ->
+        Column(
+            modifier = Modifier
+                .padding(padding)
+                .padding(24.dp)
+                .fillMaxSize(),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Text("Saltando el login (DevConfig.SKIP_LOGIN = true)", style = MaterialTheme.typography.bodySmall)
+            Button(onClick = onIrALista, modifier = Modifier.fillMaxWidth()) { Text("Lista de solicitudes") }
+            Button(onClick = onIrACrear, modifier = Modifier.fillMaxWidth()) { Text("Crear solicitud") }
+            Button(onClick = onIrAPerfil, modifier = Modifier.fillMaxWidth()) { Text("Perfil") }
+        }
+    }
+}

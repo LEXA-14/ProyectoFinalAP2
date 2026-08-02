@@ -4,26 +4,63 @@ import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.example.finalap2.DevConfig
+import com.example.finalap2.DevMenuScreen
 import com.example.finalap2.presentacion.Auth.AuthScreen
 import com.example.finalap2.presentacion.cliente.perfil.PerfilScreen
+import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScreen
+import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
 
 @Composable
 fun AppNavigation() {
-    val backStack = rememberNavBackStack(Screen.Auth)
+    val startDestination: Screen = if (DevConfig.SKIP_LOGIN) Screen.DevMenu else Screen.Auth
+    val backStack = rememberNavBackStack(startDestination)
+   // val backStack = rememberNavBackStack(Screen.Auth)
 
     NavDisplay(
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
+        entryProvider=entryProvider {
+        entry<Screen.DevMenu> {
+            DevMenuScreen(
+                onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
+                onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
+                onIrAPerfil = { backStack.add(Screen.Perfil) }
+            )
+        }
 
-        entryProvider = entryProvider {
-            entry<Screen.Auth> {
-                AuthScreen(
-                    onLoginExitoso = {
-                        backStack.removeLastOrNull()
-                        backStack.add(Screen.BandejaSolicitudes)
-                    }
+            entry<Screen.Auth>{
+            AuthScreen(
+                onLoginExitoso = {
+                    backStack.removeLastOrNull()
+                    backStack.add(Screen.BandejaSolicitudes)
+                }
+            )}
+
+
+//EntryPoint de Auth
+//        entryProvider = entryProvider {
+//            entry<Screen.Auth> {
+//                AuthScreen(
+//                    onLoginExitoso = {
+//                        backStack.removeLastOrNull()
+//                        backStack.add(Screen.BandejaSolicitudes)
+//                    }
+//                )
+//            }
+            entry<Screen.BandejaSolicitudes> {
+                ListaSolicitudScreen(
+                    onAddSolicitud = { backStack.add(Screen.NuevaSolicitud) },
+                    onVerDetalle = { id -> backStack.add(Screen.DetalleSolicitud(id.toString())) }
                 )
             }
+            entry<Screen.NuevaSolicitud> {
+                EditSolicitudScreen(
+                    onBack = { backStack.removeLastOrNull() },
+                    onPublicado = { backStack.removeLastOrNull() }
+                )
+            }
+
 
             entry<Screen.Perfil> {
                 PerfilScreen(onBack = { backStack.removeLastOrNull() })
