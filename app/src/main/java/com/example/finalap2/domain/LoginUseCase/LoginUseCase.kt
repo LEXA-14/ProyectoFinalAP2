@@ -10,9 +10,11 @@ class RegisterUseCase @Inject constructor(
     suspend operator fun invoke(
         nombre: String,
         email: String,
-        password: String
+        password: String,
+        rol: String,
+        especialidad: String?
     ): Result<Usuario> {
-        return repository.register(nombre, email, password)
+        return repository.register(nombre, email, password, rol, especialidad)
     }
 }
 

@@ -10,6 +10,6 @@ interface AuthRepository {
     suspend fun signOut()
     suspend fun getCurrentUser(): Usuario?
     suspend fun login(email: String, password: String): Result<Usuario>
-    suspend fun register(nombre: String, email: String, password: String): Result<Usuario>
+    suspend fun register(nombre: String, email: String, password: String, rol: String, especialidad: String?): Result<Usuario>
 
 }

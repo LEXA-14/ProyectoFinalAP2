@@ -51,8 +51,14 @@ class AuthViewModel @Inject constructor(
         when (intent) {
             is AuthEvent.SignInWithGoogle -> signInWithGoogle(intent.context)
             is AuthEvent.SignOut -> signOut()
-            is AuthEvent.Login -> TODO()
-            is AuthEvent.Register -> TODO()
+            is AuthEvent.Login -> login(intent.email, intent.password)
+            is AuthEvent.Register -> register(
+                intent.nombre,
+                intent.email,
+                intent.password,
+                intent.rol,
+                intent.especialidad
+            )
         }
     }
 
@@ -101,7 +107,9 @@ class AuthViewModel @Inject constructor(
     fun register(
         nombre: String,
         email: String,
-        password: String
+        password: String,
+        rol: String,
+        especialidad: String?
     ) {
         val nombreValidation = validateNombre(nombre)
         val emailValidation = validateEmail(email)
@@ -128,7 +136,9 @@ class AuthViewModel @Inject constructor(
             val result = registerUseCase(
                 nombre,
                 email,
-                password
+                password,
+                rol,
+                especialidad
             )
 
             result.fold(
@@ -191,6 +201,17 @@ class AuthViewModel @Inject constructor(
             _state.update {
                 it.copy(user = null)
             }
+        }
+    }
+
+    fun clearErrors() {
+        _state.update {
+            it.copy(
+                nombreError = null,
+                emailError = null,
+                passwordError = null,
+                errorMessage = null
+            )
         }
     }
 }
