@@ -72,7 +72,7 @@ class AuthRepositoryImpl @Inject constructor(
 
                     usuario = Usuario(
                         idUsuario = firebaseUser.uid,
-                        rol = "cliente",
+                        rol = "Client",
                         nombre = firebaseUser.displayName ?: "",
                         email = firebaseUser.email ?: "",
                         telefono = "",
@@ -82,7 +82,7 @@ class AuthRepositoryImpl @Inject constructor(
                         totalCalificacion = 0,
                         categorias = null,
                         credencialUrl = null,
-                        verificadp = null,
+                        verificado = null,
                         radioServicio = null,
                         disponible = null
                     )
@@ -130,14 +130,21 @@ class AuthRepositoryImpl @Inject constructor(
         }
     }
 
-        override suspend fun register(nombre: String, email: String, password: String): Result<Usuario> {
+        override suspend fun register(
+            nombre: String,
+            email: String,
+            password: String,
+            rol: String,
+            especialidad: String?
+        ): Result<Usuario> {
             return try {
                 val result = auth.createUserWithEmailAndPassword(email, password).await()
-                val user = result.user!!
+                val user = result.user ?: return Result.failure(Exception("No se pudo crear el usuario"))
+                val categoriasList = if (especialidad != null) listOf(especialidad) else null
 
                 val usuario = Usuario(
                     idUsuario = user.uid,
-                    rol = "cliente",
+                    rol = rol,
                     nombre = nombre,
                     email = email,
                     telefono = "",
@@ -145,9 +152,9 @@ class AuthRepositoryImpl @Inject constructor(
                     fechaRegistro = Timestamp.now(),
                     calificacionPromedio = 0,
                     totalCalificacion = 0,
-                    categorias = null,
+                    categorias = categoriasList,
                     credencialUrl = null,
-                    verificadp = null,
+                    verificado = null,
                     radioServicio = null,
                     disponible = null,
 
