@@ -1,4 +1,4 @@
-package com.example.finalap2.domain.LoginUseCase
+package com.example.finalap2.domain.UseCases.LoginUseCase
 
 
 import android.content.Context

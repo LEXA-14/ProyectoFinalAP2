@@ -51,6 +51,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.room.runtime)
@@ -58,6 +59,7 @@ dependencies {
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.firebase.firestore)
+    ksp(libs.androidx.room.compiler)
 //    implementation(libs.firebase.firestore.ktx)
 
     implementation(libs.lifecycle.viewmodel.ktx)
