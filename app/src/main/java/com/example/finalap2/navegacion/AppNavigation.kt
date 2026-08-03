@@ -10,7 +10,7 @@ import com.example.finalap2.presentacion.Auth.AuthScreen
 import com.example.finalap2.presentacion.perfil.PerfilScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
-import com.example.finalap2.presentacion.tecnico.details.TecnicoDetailScreen
+import com.example.finalap2.presentacion.tecnico.details.TecnicoSolicitudDetailScreen
 import com.example.finalap2.presentacion.tecnico.list.TecnicoSolicitudListScreen
 
 @Composable
@@ -83,7 +83,7 @@ fun AppNavigation() {
             entry<Screen.TecnicoDetail> { destination ->
                 val solicitudId = destination.id
 
-                TecnicoDetailScreen(
+                TecnicoSolicitudDetailScreen(
                     onNavigateBack = {
                         backStack.removeLastOrNull()
                     },
