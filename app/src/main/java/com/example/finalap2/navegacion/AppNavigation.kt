@@ -1,6 +1,9 @@
 package com.example.finalap2.navegacion
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
@@ -12,12 +15,16 @@ import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScr
 import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
 
 @Composable
-fun AppNavigation() {
-    val startDestination: Screen = if (DevConfig.SKIP_LOGIN) Screen.DevMenu else Screen.Auth
-    val backStack = rememberNavBackStack(startDestination)
-   // val backStack = rememberNavBackStack(Screen.Auth)
+fun AppNavigation(
+    backStack: NavBackStack<NavKey>,
+    modifier:Modifier= Modifier
+) {
+//    val startDestination: Screen = if (DevConfig.SKIP_LOGIN) Screen.DevMenu else Screen.Auth
+//    val backStack = rememberNavBackStack(startDestination)
+//   // val backStack = rememberNavBackStack(Screen.Auth)
 
     NavDisplay(
+        modifier=modifier,
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
         entryProvider=entryProvider {
@@ -25,7 +32,8 @@ fun AppNavigation() {
             DevMenuScreen(
                 onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
                 onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
-                onIrAPerfil = { backStack.add(Screen.Perfil) }
+                onIrAPerfil = { backStack.add(Screen.Perfil) },
+                onIrAHome = {backStack.add(Screen.Home)}
             )
         }
 
