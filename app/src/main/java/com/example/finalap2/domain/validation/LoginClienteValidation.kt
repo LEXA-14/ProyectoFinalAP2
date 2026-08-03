@@ -1,4 +1,4 @@
-package com.example.finalap2.domain.validacion
+package com.example.finalap2.domain.validation
 
 data class ValidationResult(
     val isValid: Boolean,
