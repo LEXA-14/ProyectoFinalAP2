@@ -13,7 +13,7 @@ class RegisterUseCase @Inject constructor(
         password: String,
 
     ): Result<Usuario> {
-        return repository.register(nombre, email, password)
+        return repository.register(nombre, email, password, rol, especialidad)
     }
 }
 
