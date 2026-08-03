@@ -7,11 +7,11 @@ import com.example.finalap2.domain.UseCases.SolicitudUseCase.DeleteSolicitudUseC
 import com.example.finalap2.domain.UseCases.SolicitudUseCase.GetSolicitudUseCase
 import com.example.finalap2.domain.model.EstadoSolicitud
 import com.example.finalap2.domain.model.Solicitud
-import com.example.finalap2.domain.validacion.validateCiudad
-import com.example.finalap2.domain.validacion.validateCodigoPostal
-import com.example.finalap2.domain.validacion.validateDescripcionSolicitud
-import com.example.finalap2.domain.validacion.validateDireccion
-import com.example.finalap2.domain.validacion.validateFecha
+import com.example.finalap2.domain.validation.validateCiudad
+import com.example.finalap2.domain.validation.validateCodigoPostal
+import com.example.finalap2.domain.validation.validateDescripcionSolicitud
+import com.example.finalap2.domain.validation.validateDireccion
+import com.example.finalap2.domain.validation.validateFecha
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

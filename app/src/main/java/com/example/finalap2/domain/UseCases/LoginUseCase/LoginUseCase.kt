@@ -11,8 +11,7 @@ class RegisterUseCase @Inject constructor(
         nombre: String,
         email: String,
         password: String,
-        rol: String,
-        especialidad: String?
+
     ): Result<Usuario> {
         return repository.register(nombre, email, password, rol, especialidad)
     }
