@@ -10,6 +10,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.finalap2.DevConfig
 import com.example.finalap2.DevMenuScreen
 import com.example.finalap2.presentacion.Auth.AuthScreen
+import com.example.finalap2.presentacion.cliente.Home.HomeScreen
 import com.example.finalap2.presentacion.cliente.perfil.PerfilScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
@@ -36,6 +37,14 @@ fun AppNavigation(
                 onIrAHome = {backStack.add(Screen.Home)}
             )
         }
+
+            entry<Screen.Home> {
+                HomeScreen(
+                    onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
+                    onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
+                    onVerDetalle = { id -> backStack.add(Screen.DetalleSolicitud(id.toString())) }
+                )
+            }
 
             entry<Screen.Auth>{
             AuthScreen(

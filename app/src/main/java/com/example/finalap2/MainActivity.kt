@@ -54,6 +54,7 @@ fun MainApp() {
 
     // Controlar cuándo mostrar el BottomBar
     val showBottomBar = when (currentScreen) {
+        is Screen.Home,
         is Screen.BandejaSolicitudes,
         is Screen.Perfil -> true
         else -> false
@@ -92,8 +93,8 @@ fun AppBottomNavigationBar(
         tonalElevation = 0.dp
     ) {
         NavigationBarItem(
-            selected = currentScreen is Screen.BandejaSolicitudes,
-            onClick = { onNavigateTo(Screen.BandejaSolicitudes) },
+            selected = currentScreen is Screen.Home,
+            onClick = { onNavigateTo(Screen.Home) },
             icon = { Icon(Icons.Default.Home, contentDescription = "Inicio") },
             label = { Text("Inicio") },
             colors = NavigationBarItemDefaults.colors(

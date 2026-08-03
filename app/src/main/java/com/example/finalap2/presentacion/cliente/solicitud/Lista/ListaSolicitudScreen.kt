@@ -231,7 +231,7 @@ private fun TabSelector(
 }
 
 @Composable
-private fun SolicitudItem(
+ fun SolicitudItem(
     solicitud: Solicitud,
     onClick: () -> Unit,
     onDelete: () -> Unit
@@ -314,7 +314,7 @@ private fun SolicitudItem(
 }
 
 @Composable
-private fun EstadoBadge(estado: EstadoSolicitud) {
+fun EstadoBadge(estado: EstadoSolicitud) {
     val (texto, colorFondo, colorTexto) = when (estado) {
         EstadoSolicitud.BORRADOR -> Triple("Pendiente", Color(0xFF38321A), Color(0xFFEAB308))
         EstadoSolicitud.PUBLICADA -> Triple("Publicada", Color(0xFF1E3A8A).copy(alpha = 0.5f), Color(0xFF60A5FA))
