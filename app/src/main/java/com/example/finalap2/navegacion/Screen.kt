@@ -26,4 +26,10 @@ sealed interface Screen : NavKey {
     data class Chat(val chatId: String) : Screen
     @Serializable
     data object DevMenu : Screen
+
+    @Serializable
+    data object TecnicoList : Screen
+
+    @Serializable
+    data class TecnicoDetail(val id: Int) : Screen
 }

@@ -35,6 +35,7 @@ fun DevMenuScreen(
     onIrACrear: () -> Unit,
     onIrAPerfil: () -> Unit,
     onIrAHome:()-> Unit
+    onIrATecnicoLista: () -> Unit
 ) {
     Scaffold(topBar = { TopAppBar(title = { Text("🛠 Dev Menu") }) }) { padding ->
         Column(
@@ -57,6 +58,14 @@ fun DevMenuScreen(
             Button(onClick = onIrALista, modifier = Modifier.fillMaxWidth()) { Text("Lista de solicitudes") }
             Button(onClick = onIrACrear, modifier = Modifier.fillMaxWidth()) { Text("Crear solicitud") }
             Button(onClick = onIrAPerfil, modifier = Modifier.fillMaxWidth()) { Text("Perfil") }
+
+            Button(
+                onClick = onIrATecnicoLista,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary) // Opcional para distinguirlo
+            ) {
+                Text("🛠️ Ver Trabajos (Técnico)")
+            }
         }
     }
 }

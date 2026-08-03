@@ -10,10 +10,11 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.finalap2.DevConfig
 import com.example.finalap2.DevMenuScreen
 import com.example.finalap2.presentacion.Auth.AuthScreen
-import com.example.finalap2.presentacion.cliente.Home.HomeScreen
-import com.example.finalap2.presentacion.cliente.perfil.PerfilScreen
+import com.example.finalap2.presentacion.perfil.PerfilScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
+import com.example.finalap2.presentacion.tecnico.details.TecnicoSolicitudDetailScreen
+import com.example.finalap2.presentacion.tecnico.list.TecnicoSolicitudListScreen
 
 @Composable
 fun AppNavigation(
@@ -35,6 +36,7 @@ fun AppNavigation(
                 onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
                 onIrAPerfil = { backStack.add(Screen.Perfil) },
                 onIrAHome = {backStack.add(Screen.Home)}
+                onIrATecnicoLista = { backStack.add((Screen.TecnicoList))}
             )
         }
 
@@ -82,5 +84,30 @@ fun AppNavigation(
             entry<Screen.Perfil> {
                 PerfilScreen(onBack = { backStack.removeLastOrNull() })
             }
-        })
+
+            entry<Screen.TecnicoList> {
+                TecnicoSolicitudListScreen(
+                    onNavigateToChat = { solicitudId ->
+                        backStack.add(Screen.Chat(solicitudId.toString()))
+                    },
+                    onNavigateToDetail = { solicitudId ->
+                        backStack.add(Screen.TecnicoDetail(solicitudId))
+                    }
+                )
+            }
+
+            entry<Screen.TecnicoDetail> { destination ->
+                val solicitudId = destination.id
+
+                TecnicoSolicitudDetailScreen(
+                    onNavigateBack = {
+                        backStack.removeLastOrNull()
+                    },
+                    onNavigateToChat = { id ->
+                        backStack.add(Screen.Chat(id.toString()))
+                    }
+                )
+            }
+        }
+    )
 }

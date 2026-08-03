@@ -9,9 +9,9 @@ import com.example.finalap2.domain.UseCases.LoginUseCase.GoogleSignInUseCase
 import com.example.finalap2.domain.UseCases.LoginUseCase.LoginUseCase
 import com.example.finalap2.domain.UseCases.LoginUseCase.RegisterUseCase
 import com.example.finalap2.domain.UseCases.LoginUseCase.SignOutUseCase
-import com.example.finalap2.domain.validacion.validateEmail
-import com.example.finalap2.domain.validacion.validateNombre
-import com.example.finalap2.domain.validacion.validatePassword
+import com.example.finalap2.domain.validation.validateEmail
+import com.example.finalap2.domain.validation.validateNombre
+import com.example.finalap2.domain.validation.validatePassword
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -40,7 +40,7 @@ class AuthViewModel @Inject constructor(
     private fun checkSession() {
         viewModelScope.launch {
 
-        val user=getCurrentUserUseCase()
+            val user=getCurrentUserUseCase()
             _state.update {
                 it.copy(user = user)
             }

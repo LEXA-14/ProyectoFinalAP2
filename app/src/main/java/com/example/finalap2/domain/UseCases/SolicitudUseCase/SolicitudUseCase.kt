@@ -3,7 +3,7 @@ package com.example.finalap2.domain.UseCases.SolicitudUseCase
 
 import com.example.finalap2.domain.model.Solicitud
 import com.example.finalap2.domain.repository.SolicitudRepository
-import com.example.finalap2.domain.validacion.validateDescripcionSolicitud
+import com.example.finalap2.domain.validation.validateDescripcionSolicitud
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
