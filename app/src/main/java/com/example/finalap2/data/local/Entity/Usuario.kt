@@ -19,7 +19,7 @@ data class Usuario (
     ///Solo para tecnico
     val categorias: List<String>?=null,
     val credencialUrl: String?=null,
-    val verificadp: Boolean?=null,
+    val verificado: Boolean?=null,
     val radioServicio: Number?=null,
     val disponible: Boolean?=null
 )
