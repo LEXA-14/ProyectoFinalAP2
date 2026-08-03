@@ -1,6 +1,9 @@
 package com.example.finalap2.navegacion
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation3.runtime.NavBackStack
+import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
@@ -14,12 +17,16 @@ import com.example.finalap2.presentacion.tecnico.details.TecnicoSolicitudDetailS
 import com.example.finalap2.presentacion.tecnico.list.TecnicoSolicitudListScreen
 
 @Composable
-fun AppNavigation() {
-    val startDestination: Screen = if (DevConfig.SKIP_LOGIN) Screen.DevMenu else Screen.Auth
-    val backStack = rememberNavBackStack(startDestination)
-   // val backStack = rememberNavBackStack(Screen.Auth)
+fun AppNavigation(
+    backStack: NavBackStack<NavKey>,
+    modifier:Modifier= Modifier
+) {
+//    val startDestination: Screen = if (DevConfig.SKIP_LOGIN) Screen.DevMenu else Screen.Auth
+//    val backStack = rememberNavBackStack(startDestination)
+//   // val backStack = rememberNavBackStack(Screen.Auth)
 
     NavDisplay(
+        modifier=modifier,
         backStack = backStack,
         onBack = { backStack.removeLastOrNull() },
         entryProvider=entryProvider {
@@ -28,9 +35,18 @@ fun AppNavigation() {
                 onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
                 onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
                 onIrAPerfil = { backStack.add(Screen.Perfil) },
+                onIrAHome = {backStack.add(Screen.Home)}
                 onIrATecnicoLista = { backStack.add((Screen.TecnicoList))}
             )
         }
+
+            entry<Screen.Home> {
+                HomeScreen(
+                    onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
+                    onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
+                    onVerDetalle = { id -> backStack.add(Screen.DetalleSolicitud(id.toString())) }
+                )
+            }
 
             entry<Screen.Auth>{
             AuthScreen(
