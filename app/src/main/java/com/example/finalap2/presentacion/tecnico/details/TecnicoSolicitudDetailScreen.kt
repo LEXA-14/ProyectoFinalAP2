@@ -2,6 +2,8 @@ package com.example.finalap2.presentacion.tecnico.details
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -11,6 +13,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -23,6 +26,9 @@ fun TecnicoSolicitudDetailScreen(
     onNavigateToChat: (Int) -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    var showOfferModal by remember { mutableStateOf(false) }
+    var budgetInput by remember { mutableStateOf("") }
 
     LaunchedEffect(state.navigateBack) {
         if (state.navigateBack) {
@@ -138,12 +144,75 @@ fun TecnicoSolicitudDetailScreen(
                             }
 
                             Button(
-                                onClick = { viewModel.onEvent(TecnicoSolicitudDetailUiEvent.MakeOffer(solicitud.solicitudId)) },
+                                onClick = {
+                                    budgetInput = ""
+                                    showOfferModal = true
+                                },
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text("Hacer Oferta")
                             }
                         }
+                    }
+
+                    if (showOfferModal) {
+                        AlertDialog(
+                            onDismissRequest = { showOfferModal = false },
+                            title = {
+                                Column {
+                                    Text(text = "Hacer una oferta")
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = "${solicitud.descripcion.take(30)}...",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            },
+                            text = {
+                                Column {
+                                    Text(
+                                        text = "TU PRESUPUESTO",
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    OutlinedTextField(
+                                        value = budgetInput,
+                                        onValueChange = { budgetInput = it },
+                                        placeholder = { Text("$ 0") },
+                                        singleLine = true,
+                                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                    Spacer(modifier = Modifier.height(8.dp))
+                                    Text(
+                                        text = "Se notificará al cliente y tu solicitud pasará a negociación.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            },
+                            confirmButton = {
+                                Button(
+                                    onClick = {
+                                        viewModel.onEvent(TecnicoSolicitudDetailUiEvent.MakeOffer(solicitud.solicitudId))
+                                        showOfferModal = false
+                                    },
+                                    shape = RoundedCornerShape(8.dp)
+                                ) {
+                                    Text("Enviar oferta")
+                                }
+                            },
+                            dismissButton = {
+                                OutlinedButton(
+                                    onClick = { showOfferModal = false },
+                                    shape = RoundedCornerShape(8.dp)
+                                ) {
+                                    Text("Cancelar")
+                                }
+                            }
+                        )
                     }
                 }
             }

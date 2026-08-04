@@ -3,19 +3,18 @@ package com.example.finalap2.presentacion.tecnico.list
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material.icons.filled.ChatBubbleOutline
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.List
-import androidx.compose.material.icons.filled.ListAlt
 import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,6 +55,10 @@ fun TecnicoSolicitudBody(
     onEvent: (TecnicoSolicitudListUiEvent) -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+
+    var showOfferModal by remember { mutableStateOf(false) }
+    var selectedSolicitudForOffer by remember { mutableStateOf<Solicitud?>(null) }
+    var budgetInput by remember { mutableStateOf("") }
 
     LaunchedEffect(state.message) {
         state.message?.let { message ->
@@ -120,13 +123,76 @@ fun TecnicoSolicitudBody(
                                     onEvent(TecnicoSolicitudListUiEvent.ViewDetail(solicitud.solicitudId))
                                 },
                                 onMakeOffer = {
-                                    onEvent(TecnicoSolicitudListUiEvent.MakeOffer(solicitud.solicitudId))
+                                    selectedSolicitudForOffer = solicitud
+                                    budgetInput = ""
+                                    showOfferModal = true
                                 }
                             )
                         }
                     }
                 }
             }
+        }
+
+        if (showOfferModal && selectedSolicitudForOffer != null) {
+            val solicitud = selectedSolicitudForOffer!!
+            AlertDialog(
+                onDismissRequest = { showOfferModal = false },
+                title = {
+                    Column {
+                        Text(text = "Hacer una oferta")
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "${solicitud.descripcion.take(30)}...",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                },
+                text = {
+                    Column {
+                        Text(
+                            text = "TU PRESUPUESTO",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        OutlinedTextField(
+                            value = budgetInput,
+                            onValueChange = { budgetInput = it },
+                            placeholder = { Text("$ 0") },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "Se notificará al cliente y tu solicitud pasará a negociación.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            onEvent(TecnicoSolicitudListUiEvent.MakeOffer(solicitud.solicitudId))
+                            showOfferModal = false
+                        },
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text("Enviar oferta")
+                    }
+                },
+                dismissButton = {
+                    OutlinedButton(
+                        onClick = { showOfferModal = false },
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text("Cancelar")
+                    }
+                }
+            )
         }
     }
 }
@@ -137,7 +203,7 @@ private fun TecnicoBottomBar() {
         NavigationBarItem(
             selected = true,
             onClick = { },
-            icon = { Icon(Icons.Default.ListAlt, contentDescription = "Trabajos") },
+            icon = { Icon(Icons.AutoMirrored.Filled.ListAlt, contentDescription = "Trabajos") },
             label = { Text("Trabajos") }
         )
         NavigationBarItem(
