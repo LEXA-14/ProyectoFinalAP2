@@ -183,6 +183,26 @@ class AuthRepositoryImpl @Inject constructor(
             .toObject(Usuario::class.java)
     }
 
+    override suspend fun updateUsuario(nombre: String, telefono: String): Result<Usuario> {
+        return try {
+            val firebaseUser = auth.currentUser
+                ?: return Result.failure(Exception("No hay sesión activa"))
+
+            val docRef = db.collection("usuarios").document(firebaseUser.uid)
+
+            val actual = docRef.get().await().toObject(Usuario::class.java)
+                ?: return Result.failure(Exception("Perfil no encontrado"))
+
+            val actualizado = actual.copy(nombre = nombre, telefono = telefono)
+
+            docRef.set(actualizado).await()
+
+            Result.success(actualizado)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
 
 }
 
