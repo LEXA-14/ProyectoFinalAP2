@@ -34,7 +34,7 @@ fun DevMenuScreen(
     onIrALista: () -> Unit,
     onIrACrear: () -> Unit,
     onIrAPerfil: () -> Unit,
-    onIrAHome:()-> Unit
+    onIrAHome:()-> Unit,
     onIrATecnicoLista: () -> Unit
 ) {
     Scaffold(topBar = { TopAppBar(title = { Text("🛠 Dev Menu") }) }) { padding ->
