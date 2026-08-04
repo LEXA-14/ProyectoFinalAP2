@@ -36,3 +36,12 @@ class GetCurrentUserUseCase @Inject constructor(
         return repository.getCurrentUser()
     }
 }
+
+
+class UpdateUserUseCase @Inject constructor(
+    private val repository: AuthRepository
+) {
+    suspend operator fun invoke(nombre: String, telefono: String): Result<Usuario> {
+        return repository.updateUsuario(nombre, telefono)
+    }
+}
