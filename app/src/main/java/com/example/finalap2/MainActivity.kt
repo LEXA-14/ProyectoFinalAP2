@@ -6,7 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.ListAlt
 import androidx.compose.material.icons.filled.PersonOutline
@@ -54,7 +53,7 @@ fun MainApp() {
     val showBottomBar = when (currentScreen) {
         is Screen.Home,
         is Screen.BandejaSolicitudes,
-        is Screen.Perfil -> true
+        is Screen.PerfilCliente -> true
         else -> false
     }
 
@@ -117,8 +116,8 @@ fun AppBottomNavigationBar(
             )
         )
         NavigationBarItem(
-            selected = currentScreen is Screen.Perfil,
-            onClick = { onNavigateTo(Screen.Perfil) },
+            selected = currentScreen is Screen.PerfilCliente,
+            onClick = { onNavigateTo(Screen.PerfilCliente) },
             icon = { Icon(Icons.Default.PersonOutline, contentDescription = "Perfil") },
             label = { Text("Perfil") },
             colors = NavigationBarItemDefaults.colors(

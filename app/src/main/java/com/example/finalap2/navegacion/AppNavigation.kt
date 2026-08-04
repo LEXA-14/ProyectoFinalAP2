@@ -9,6 +9,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.finalap2.DevMenuScreen
 import com.example.finalap2.presentacion.Auth.AuthScreen
 import com.example.finalap2.presentacion.cliente.Home.HomeScreen
+import com.example.finalap2.presentacion.cliente.perfil.Edit.EditPerfilScreen
 import com.example.finalap2.presentacion.cliente.perfil.Lista.PerfilScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
@@ -33,7 +34,7 @@ fun AppNavigation(
             DevMenuScreen(
                 onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
                 onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
-                onIrAPerfil = { backStack.add(Screen.Perfil) },
+                onIrAPerfil = { backStack.add(Screen.PerfilCliente) },
                 onIrAHome = {backStack.add(Screen.Home)},
                 onIrATecnicoLista = { backStack.add((Screen.TecnicoList))}
             )
@@ -80,8 +81,11 @@ fun AppNavigation(
             }
 
 
-            entry<Screen.Perfil> {
+            entry<Screen.PerfilCliente> {
                 PerfilScreen(onBack = { backStack.removeLastOrNull() })
+            }
+            entry<Screen.EditPerfilCliente> {
+                EditPerfilScreen(onBack = { backStack.removeLastOrNull() })
             }
 
             entry<Screen.TecnicoList> {
