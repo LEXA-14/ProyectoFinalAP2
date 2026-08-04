@@ -5,12 +5,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.example.finalap2.DevConfig
 import com.example.finalap2.DevMenuScreen
 import com.example.finalap2.presentacion.Auth.AuthScreen
-import com.example.finalap2.presentacion.perfil.PerfilScreen
+import com.example.finalap2.presentacion.cliente.Home.HomeScreen
+import com.example.finalap2.presentacion.cliente.perfil.Edit.EditPerfilScreen
+import com.example.finalap2.presentacion.cliente.perfil.Lista.PerfilScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
 import com.example.finalap2.presentacion.tecnico.details.TecnicoSolicitudDetailScreen
@@ -34,8 +34,8 @@ fun AppNavigation(
             DevMenuScreen(
                 onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
                 onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
-                onIrAPerfil = { backStack.add(Screen.Perfil) },
-                onIrAHome = {backStack.add(Screen.Home)}
+                onIrAPerfil = { backStack.add(Screen.PerfilCliente) },
+                onIrAHome = {backStack.add(Screen.Home)},
                 onIrATecnicoLista = { backStack.add((Screen.TecnicoList))}
             )
         }
@@ -81,8 +81,11 @@ fun AppNavigation(
             }
 
 
-            entry<Screen.Perfil> {
+            entry<Screen.PerfilCliente> {
                 PerfilScreen(onBack = { backStack.removeLastOrNull() })
+            }
+            entry<Screen.EditPerfilCliente> {
+                EditPerfilScreen(onBack = { backStack.removeLastOrNull() })
             }
 
             entry<Screen.TecnicoList> {
