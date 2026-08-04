@@ -11,6 +11,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.finalap2.ui.theme.EmeraldPrimary
 
 
 // dev/DevConfig.kt
@@ -33,6 +34,7 @@ fun DevMenuScreen(
     onIrALista: () -> Unit,
     onIrACrear: () -> Unit,
     onIrAPerfil: () -> Unit,
+    onIrAHome:()-> Unit
     onIrATecnicoLista: () -> Unit
 ) {
     Scaffold(topBar = { TopAppBar(title = { Text("🛠 Dev Menu") }) }) { padding ->
@@ -43,6 +45,15 @@ fun DevMenuScreen(
                 .fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            Button(
+                onClick = onIrAHome,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = EmeraldPrimary
+                )
+            ) {
+                Text("Ir a Home (Bandeja)")
+            }
             Text("Saltando el login (DevConfig.SKIP_LOGIN = true)", style = MaterialTheme.typography.bodySmall)
             Button(onClick = onIrALista, modifier = Modifier.fillMaxWidth()) { Text("Lista de solicitudes") }
             Button(onClick = onIrACrear, modifier = Modifier.fillMaxWidth()) { Text("Crear solicitud") }
