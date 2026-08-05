@@ -2,14 +2,18 @@ package com.example.finalap2.navegacion
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
+import com.example.finalap2.DevConfig
 import com.example.finalap2.DevMenuScreen
 import com.example.finalap2.presentacion.Auth.AuthScreen
 import com.example.finalap2.presentacion.cliente.Home.HomeScreen
-import com.example.finalap2.presentacion.perfil.PerfilScreen
+import com.example.finalap2.presentacion.cliente.perfil.Edit.EditPerfilScreen
+import com.example.finalap2.presentacion.cliente.perfil.Lista.PerfilScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
 import com.example.finalap2.presentacion.tecnico.details.TecnicoSolicitudDetailScreen
@@ -21,9 +25,6 @@ fun AppNavigation(
     backStack: NavBackStack<NavKey>,
     modifier:Modifier= Modifier
 ) {
-//    val startDestination: Screen = if (DevConfig.SKIP_LOGIN) Screen.DevMenu else Screen.Auth
-//    val backStack = rememberNavBackStack(startDestination)
-//   // val backStack = rememberNavBackStack(Screen.Auth)
 
     NavDisplay(
         modifier=modifier,
@@ -34,7 +35,7 @@ fun AppNavigation(
             DevMenuScreen(
                 onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
                 onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
-                onIrAPerfil = { backStack.add(Screen.Perfil) },
+                onIrAPerfil = { backStack.add(Screen.PerfilCliente) },
                 onIrAHome = { backStack.add(Screen.Home) },
                 onIrATecnicoLista = { backStack.add(Screen.TecnicoList) },
                 onIrATecnicoGestion = { backStack.add(Screen.TecnicoGestion) }
@@ -57,17 +58,15 @@ fun AppNavigation(
                 }
             )}
 
+            entry<Screen.Auth> {
+                AuthScreen(
+                    onLoginExitoso = {
+                        backStack.removeLastOrNull()
+                        backStack.add(Screen.Home)
+                    }
+                )
+            }
 
-//EntryPoint de Auth
-//        entryProvider = entryProvider {
-//            entry<Screen.Auth> {
-//                AuthScreen(
-//                    onLoginExitoso = {
-//                        backStack.removeLastOrNull()
-//                        backStack.add(Screen.BandejaSolicitudes)
-//                    }
-//                )
-//            }
             entry<Screen.BandejaSolicitudes> {
                 ListaSolicitudScreen(
                     onAddSolicitud = { backStack.add(Screen.NuevaSolicitud) },
@@ -104,7 +103,7 @@ fun AppNavigation(
                         // backStack.add(Screen.ChatList)
                     },
                     onNavigateToPerfil = {
-                        backStack.add(Screen.Perfil)
+                       // backStack.add(Screen.PerfilTecnicoScreen)
                     }
                 )
             }
@@ -137,7 +136,7 @@ fun AppNavigation(
                         // backStack.add(Screen.ChatList)
                     },
                     onNavigateToPerfil = {
-                        backStack.add(Screen.Perfil)
+                         // backStack.add(Screen.PerfilTecnicoScreen)
                     }
                 )
             }
