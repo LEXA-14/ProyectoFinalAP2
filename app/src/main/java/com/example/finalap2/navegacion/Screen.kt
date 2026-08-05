@@ -12,7 +12,9 @@ sealed interface Screen : NavKey {
     data object Home: Screen
 
     @Serializable
-    data object Perfil : Screen
+    data object PerfilCliente : Screen
+     @Serializable
+     data object EditPerfilCliente: Screen
 
     @Serializable
     data object BandejaSolicitudes : Screen

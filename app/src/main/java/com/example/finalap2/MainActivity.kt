@@ -54,7 +54,7 @@ fun MainApp() {
     val showBottomBar = when (currentScreen) {
         is Screen.Home,
         is Screen.BandejaSolicitudes,
-        is Screen.Perfil -> true
+        is Screen.PerfilCliente -> true
         else -> false
     }
 
@@ -117,8 +117,8 @@ fun AppBottomNavigationBar(
             )
         )
         NavigationBarItem(
-            selected = currentScreen is Screen.Perfil,
-            onClick = { onNavigateTo(Screen.Perfil) },
+            selected = currentScreen is Screen.PerfilCliente,
+            onClick = { onNavigateTo(Screen.PerfilCliente) },
             icon = { Icon(Icons.Default.PersonOutline, contentDescription = "Perfil") },
             label = { Text("Perfil") },
             colors = NavigationBarItemDefaults.colors(

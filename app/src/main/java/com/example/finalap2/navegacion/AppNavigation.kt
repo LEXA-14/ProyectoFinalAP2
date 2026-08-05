@@ -5,9 +5,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.entryProvider
-import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
-import com.example.finalap2.DevConfig
 import com.example.finalap2.DevMenuScreen
 import com.example.finalap2.presentacion.Auth.AuthScreen
 import com.example.finalap2.presentacion.cliente.Home.HomeScreen
@@ -84,8 +82,11 @@ fun AppNavigation(
             }
 
 
-            entry<Screen.Perfil> {
+            entry<Screen.PerfilCliente> {
                 PerfilScreen(onBack = { backStack.removeLastOrNull() })
+            }
+            entry<Screen.EditPerfilCliente> {
+                EditPerfilScreen(onBack = { backStack.removeLastOrNull() })
             }
 
             entry<Screen.TecnicoList> {
