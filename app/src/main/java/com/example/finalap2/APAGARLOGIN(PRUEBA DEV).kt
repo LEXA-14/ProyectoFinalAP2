@@ -11,6 +11,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.finalap2.navegacion.Screen
 import com.example.finalap2.ui.theme.EmeraldPrimary
 
 
@@ -34,8 +35,9 @@ fun DevMenuScreen(
     onIrALista: () -> Unit,
     onIrACrear: () -> Unit,
     onIrAPerfil: () -> Unit,
-    onIrAHome:()-> Unit
-    onIrATecnicoLista: () -> Unit
+    onIrAHome:()-> Unit,
+    onIrATecnicoLista: () -> Unit,
+    onIrATecnicoGestion: () -> Unit
 ) {
     Scaffold(topBar = { TopAppBar(title = { Text("🛠 Dev Menu") }) }) { padding ->
         Column(
@@ -62,9 +64,17 @@ fun DevMenuScreen(
             Button(
                 onClick = onIrATecnicoLista,
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary) // Opcional para distinguirlo
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary)
             ) {
                 Text("🛠️ Ver Trabajos (Técnico)")
+            }
+
+            Button(
+                onClick = onIrATecnicoGestion,
+                modifier = Modifier.fillMaxWidth(),
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary)
+            ) {
+                Text("📋 Ver Gestión (Técnico)")
             }
         }
     }
