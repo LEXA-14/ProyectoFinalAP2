@@ -31,5 +31,8 @@ sealed interface Screen : NavKey {
     data object TecnicoList : Screen
 
     @Serializable
+    data object TecnicoGestion : Screen
+
+    @Serializable
     data class TecnicoDetail(val id: Int) : Screen
 }
