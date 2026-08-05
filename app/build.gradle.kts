@@ -41,6 +41,7 @@ android {
 }
 
 dependencies {
+    testImplementation("app.cash.turbine:turbine:1.2.1")
     implementation(platform(libs.firebase.bom))
     implementation(libs.androidx.activity.compose)
 
