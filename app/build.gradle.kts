@@ -94,7 +94,7 @@ dependencies {
     androidTestImplementation(libs.dagger.hilt.android.testing)
 
     // Roboelectric
-    testImplementation("org.robolectric:robolectric:4.13")
+    testImplementation(libs.robolectric)
 
     testImplementation(libs.androidx.room.testing)
     implementation(libs.compose.adaptive)
