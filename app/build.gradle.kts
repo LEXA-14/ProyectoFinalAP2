@@ -41,6 +41,7 @@ android {
 }
 
 dependencies {
+    testImplementation(libs.turbine)
     implementation(platform(libs.firebase.bom))
     implementation(libs.androidx.activity.compose)
 
