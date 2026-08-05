@@ -1,6 +1,17 @@
 package com.example.finalap2.presentacion.tecnico.list
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -8,9 +19,31 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ListAlt
 import androidx.compose.material.icons.filled.ChatBubbleOutline
+import androidx.compose.material.icons.filled.HourglassEmpty
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -25,6 +58,9 @@ fun TecnicoSolicitudListScreen(
     viewModel: TecnicoSolicitudListViewModel = hiltViewModel(),
     onNavigateToChat: (Int) -> Unit,
     onNavigateToDetail: (Int) -> Unit,
+    onNavigateToGestion: () -> Unit,
+    onNavigateToChats: () -> Unit,
+    onNavigateToPerfil: () -> Unit
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -44,7 +80,11 @@ fun TecnicoSolicitudListScreen(
 
     TecnicoSolicitudBody(
         state = state,
-        onEvent = viewModel::onEvent
+        onEvent = viewModel::onEvent,
+        onNavigateToTrabajos = {},
+        onNavigateToGestion = onNavigateToGestion,
+        onNavigateToChats = onNavigateToChats,
+        onNavigateToPerfil = onNavigateToPerfil
     )
 }
 
@@ -52,7 +92,11 @@ fun TecnicoSolicitudListScreen(
 @Composable
 fun TecnicoSolicitudBody(
     state: TecnicoSolicitudListState,
-    onEvent: (TecnicoSolicitudListUiEvent) -> Unit
+    onEvent: (TecnicoSolicitudListUiEvent) -> Unit,
+    onNavigateToTrabajos: () -> Unit,
+    onNavigateToGestion: () -> Unit,
+    onNavigateToChats: () -> Unit,
+    onNavigateToPerfil: () -> Unit
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -84,7 +128,12 @@ fun TecnicoSolicitudBody(
             )
         },
         bottomBar = {
-            TecnicoBottomBar()
+            TecnicoBottomBar(
+                onNavigateToTrabajos = onNavigateToTrabajos,
+                onNavigateToGestion = onNavigateToGestion,
+                onNavigateToChats = onNavigateToChats,
+                onNavigateToPerfil = onNavigateToPerfil
+            )
         }
     ) { padding ->
         Box(
@@ -198,19 +247,36 @@ fun TecnicoSolicitudBody(
 }
 
 @Composable
-private fun TecnicoBottomBar() {
+private fun TecnicoBottomBar(
+    onNavigateToTrabajos: () -> Unit,
+    onNavigateToGestion: () -> Unit,
+    onNavigateToChats: () -> Unit,
+    onNavigateToPerfil: () -> Unit
+) {
     NavigationBar {
         NavigationBarItem(
             selected = true,
-            onClick = { },
+            onClick = onNavigateToTrabajos,
             icon = { Icon(Icons.AutoMirrored.Filled.ListAlt, contentDescription = "Trabajos") },
             label = { Text("Trabajos") }
         )
         NavigationBarItem(
             selected = false,
-            onClick = { },
+            onClick = onNavigateToGestion,
+            icon = { Icon(Icons.Default.HourglassEmpty, contentDescription = "Gestión") },
+            label = { Text("Gestión") }
+        )
+        NavigationBarItem(
+            selected = false,
+            onClick = onNavigateToChats,
             icon = { Icon(Icons.Default.ChatBubbleOutline, contentDescription = "Chats") },
             label = { Text("Chats") }
+        )
+        NavigationBarItem(
+            selected = false,
+            onClick = onNavigateToPerfil,
+            icon = { Icon(Icons.Default.Person, contentDescription = "Perfil") },
+            label = { Text("Perfil") }
         )
     }
 }
