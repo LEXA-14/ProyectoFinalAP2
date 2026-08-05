@@ -29,7 +29,7 @@ class AuthRepositoryImpl @Inject constructor(
 
             val googleIdOption = GetGoogleIdOption.Builder()
                 .setFilterByAuthorizedAccounts(false)
-                .setServerClientId(context.getString(R.string.web_client_id))
+                .setServerClientId("609335599189-dh5fi4lcc3ldupqrjv8a6n7gtfit1797.apps.googleusercontent.com")
                 .setAutoSelectEnabled(true)
                 .build()
 

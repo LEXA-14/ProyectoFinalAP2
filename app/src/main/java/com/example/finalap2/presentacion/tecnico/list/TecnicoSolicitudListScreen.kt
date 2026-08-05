@@ -38,6 +38,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -46,12 +47,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.finalap2.domain.model.Solicitud
+import com.example.finalap2.ui.theme.BackgroundDark
+import com.example.finalap2.ui.theme.TextMuted
 
 @Composable
 fun TecnicoSolicitudListScreen(
@@ -112,19 +116,23 @@ fun TecnicoSolicitudBody(
     }
 
     Scaffold(
+        containerColor = BackgroundDark,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
                 title = {
                     Column {
-                        Text("Trabajos disponibles", style = MaterialTheme.typography.titleLarge)
+                        Text("Trabajos disponibles", style = MaterialTheme.typography.titleLarge, color = Color.White)
                         Text(
                             text = "${state.solicitudes.size} abiertos cerca de ti",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent
+                )
             )
         },
         bottomBar = {
@@ -253,7 +261,11 @@ private fun TecnicoBottomBar(
     onNavigateToChats: () -> Unit,
     onNavigateToPerfil: () -> Unit
 ) {
-    NavigationBar {
+    NavigationBar(
+        containerColor = BackgroundDark,
+        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        tonalElevation = 0.dp
+    ) {
         NavigationBarItem(
             selected = true,
             onClick = onNavigateToTrabajos,
