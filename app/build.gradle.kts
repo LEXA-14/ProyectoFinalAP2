@@ -93,7 +93,6 @@ dependencies {
     testImplementation(libs.dagger.hilt.android.testing)
     androidTestImplementation(libs.dagger.hilt.android.testing)
 
-    // Roboelectric
     testImplementation(libs.robolectric)
 
     testImplementation(libs.androidx.room.testing)
