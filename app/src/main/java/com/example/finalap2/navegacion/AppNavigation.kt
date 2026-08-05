@@ -9,11 +9,11 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.finalap2.DevMenuScreen
 import com.example.finalap2.presentacion.Auth.AuthScreen
 import com.example.finalap2.presentacion.cliente.Home.HomeScreen
-import com.example.finalap2.presentacion.cliente.perfil.Edit.EditPerfilScreen
-import com.example.finalap2.presentacion.cliente.perfil.Lista.PerfilScreen
+import com.example.finalap2.presentacion.perfil.PerfilScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Edit.EditSolicitudScreen
 import com.example.finalap2.presentacion.cliente.solicitud.Lista.ListaSolicitudScreen
 import com.example.finalap2.presentacion.tecnico.details.TecnicoSolicitudDetailScreen
+import com.example.finalap2.presentacion.tecnico.gestion.list.TecnicoGestionListScreen
 import com.example.finalap2.presentacion.tecnico.list.TecnicoSolicitudListScreen
 
 @Composable
@@ -34,9 +34,10 @@ fun AppNavigation(
             DevMenuScreen(
                 onIrALista = { backStack.add(Screen.BandejaSolicitudes) },
                 onIrACrear = { backStack.add(Screen.NuevaSolicitud) },
-                onIrAPerfil = { backStack.add(Screen.PerfilCliente) },
-                onIrAHome = {backStack.add(Screen.Home)},
-                onIrATecnicoLista = { backStack.add((Screen.TecnicoList))}
+                onIrAPerfil = { backStack.add(Screen.Perfil) },
+                onIrAHome = { backStack.add(Screen.Home) },
+                onIrATecnicoLista = { backStack.add(Screen.TecnicoList) },
+                onIrATecnicoGestion = { backStack.add(Screen.TecnicoGestion) }
             )
         }
 
@@ -95,6 +96,15 @@ fun AppNavigation(
                     },
                     onNavigateToDetail = { solicitudId ->
                         backStack.add(Screen.TecnicoDetail(solicitudId))
+                    },
+                    onNavigateToGestion = {
+                        backStack.add(Screen.TecnicoGestion)
+                    },
+                    onNavigateToChats = {
+                        // backStack.add(Screen.ChatList)
+                    },
+                    onNavigateToPerfil = {
+                        backStack.add(Screen.Perfil)
                     }
                 )
             }
@@ -108,6 +118,26 @@ fun AppNavigation(
                     },
                     onNavigateToChat = { id ->
                         backStack.add(Screen.Chat(id.toString()))
+                    }
+                )
+            }
+
+            entry<Screen.TecnicoGestion> {
+                TecnicoGestionListScreen(
+                    onNavigateToChat = { solicitudId ->
+                        backStack.add(Screen.Chat(solicitudId.toString()))
+                    },
+                    onNavigateToDetail = { solicitudId ->
+                        backStack.add(Screen.TecnicoDetail(solicitudId))
+                    },
+                    onNavigateToTrabajos = {
+                        backStack.add(Screen.TecnicoList)
+                    },
+                    onNavigateToChats = {
+                        // backStack.add(Screen.ChatList)
+                    },
+                    onNavigateToPerfil = {
+                        backStack.add(Screen.Perfil)
                     }
                 )
             }
